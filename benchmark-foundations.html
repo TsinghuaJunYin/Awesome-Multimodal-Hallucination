@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>Awesome Multimodal Hallucination</title><link href="style.css" rel="stylesheet"/><style id="paper-figure-theme">
+:root{--fg:#202124;--blue:#0969DA;--soft:#fff}body{background:#fff!important;color:#202124!important}main{max-width:1060px;margin:32px auto 60px;padding:28px 42px;border:0!important;border-radius:0!important;box-shadow:none!important;background:#fff!important}h1,h2,h3,h4,h5,h6{color:#202124!important;border:0!important;box-shadow:none!important}a,a:visited,a strong,a b{color:#0969DA!important}p,li,small,.muted,.venue,.summary,.notes,.method-name,.group-count,.group-intro,.lead,.result{color:#202124}figure.paper-figure{display:block;margin:32px 0;padding:0;border:0!important;border-radius:0!important;box-shadow:none!important;background:transparent!important;break-inside:avoid}figure.paper-figure img{display:block;max-width:100%;width:auto;height:auto;margin:0 auto;border:0!important;border-radius:0!important;box-shadow:none!important;background:transparent!important}.figure-caption{font-size:14px;line-height:1.8;margin:14px 0 6px}.figure-credit{font-size:12px;margin:0 0 26px}.figure-credit a{color:#0969DA}.research-resources{margin:24px 0;font-size:14px;padding:0;border:0;background:transparent}.filter,.toolbar,.no-result,blockquote,.footer,.entry,.paper-group h3{border:0!important;border-radius:0!important;box-shadow:none!important;background:transparent!important}.filter{padding:0}blockquote{padding-left:0}code{background:transparent;border:0;border-radius:0}h1,h2{padding-bottom:0}.badge b,.badge span{background:transparent!important;color:#202124!important}.badge{border-radius:0}table{border-collapse:collapse}th,td{border-color:#d1d9e0}tr:nth-child(even){background:#fff}@media(max-width:700px){main{margin:0;padding:24px 18px;max-width:100%}.paper-figure{margin:26px 0}img{max-width:100%}.toolbar{max-width:100%}input,select{max-width:100%}}
+</style></head><body><main id="top"><h1 id="benchmark-foundations-and-classical-interventions">Benchmark foundations and classical interventions</h1>
+<p><a href="README.html">Catalogue</a> · <a href="grounding-control.html">Editing, smoothing and selective intervention</a></p>
+<h2 id="six-methodological-roles">Six methodological roles</h2>
+<p><a href="https://aclanthology.org/D18-1437/">CHAIR</a> measures object-mention errors and erroneous captions. <a href="https://aclanthology.org/2023.emnlp-main.20/">POPE</a> controls negative difficulty through balanced presence questions. <a href="https://arxiv.org/abs/2308.06394v3">M-HalDetect/FDPO</a> supervises accurate, inaccurate and analysis spans. <a href="https://arxiv.org/abs/2311.07397v2">AMBER</a> shares image annotations across generative and discriminative evaluation. <a href="https://arxiv.org/abs/2311.16922">VCD</a> contrasts original/noisy-image predictions. <a href="https://arxiv.org/abs/2311.17911v3">OPERA</a> penalizes attention aggregation and rolls back within beam search.</p>
+<h2 id="data-counting-units-and-access">Data, counting units and access</h2>
+<table>
+<thead>
+<tr>
+<th>Resource</th>
+<th>Task, inputs/outputs and scale</th>
+<th>Origin, annotation, split and leakage control</th>
+<th>Metrics, baselines and budget</th>
+<th>Version, official entry and access</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CHAIR</td>
+<td>Image/caption → erroneous mentions/captions; 80 COCO object classes</td>
+<td>Union of segmentation labels and references; Karpathy/Robust/Novel Object splits; separate NBT detector exposure to Robust images</td>
+<td>Mention-level I and caption-level S; main tables beam 5; CE versus CIDEr-optimized SC</td>
+<td><a href="https://aclanthology.org/D18-1437.pdf">EMNLP2018 body</a>; COCO image/annotation conditions apply</td>
+</tr>
+<tr>
+<td>POPE</td>
+<td>Image/presence question → Yes/No; 500 images×6 questions=3000 questions per strategy, positive:negative 1:1</td>
+<td>Separate human COCO and automatic SEEM labels; Random/Popular/Adversarial negatives reuse image sets</td>
+<td>Yes-positive F1, P/R/accuracy and Yes-rate; five early LVLMs</td>
+<td><a href="https://aclanthology.org/2023.emnlp-main.20.pdf">EMNLP2023 body</a>; source-image rights retained</td>
+</tr>
+<tr>
+<td>M-HalDetect</td>
+<td>Description → accurate/inaccurate/analysis spans; 4000 images×4 descriptions≈16k samples</td>
+<td>COCO val2014; image split 3200 train/800 development; separate 50-image human evaluation; generator mainly InstructBLIP</td>
+<td>Classification with true boundaries versus end-to-end generation; separate FDPO and best-of-16/64 budgets</td>
+<td><a href="https://arxiv.org/pdf/2308.06394v3">v3 body</a>, <a href="https://github.com/hendryx-scale/mhal-detect">author data</a>; image and annotation release conditions apply separately</td>
+</tr>
+<tr>
+<td>AMBER</td>
+<td>Image → description/existence-attribute-contact answers; 1004 images and nine MLLMs</td>
+<td>Public multimodal test splits and copyright-free images; manual clear-image selection and object/attribute/contact/absent-object labels; new-model pretraining overlap requires a separate audit</td>
+<td>Per-response generative CHAIR/Cover/Hal/Cog; No-positive discriminative F1 and overall accuracy; question/image counts differ</td>
+<td><a href="https://arxiv.org/pdf/2311.07397v2">v2 body</a>, <a href="https://github.com/junyangwang0410/AMBER">author implementation</a>; scripts Apache-2.0, original-image conditions retained</td>
+</tr>
+<tr>
+<td>VCD protocol</td>
+<td>Three 7B backbones; COCO/A-OKVQA/GQA×500 images×6 questions×three schemes=27000 questions</td>
+<td>Original/Gaussian-distorted images share the text prefix and retain benchmark annotations</td>
+<td>Both methods directly sample; five-run mean/SD; alpha 1, beta 0.1, gamma 0.1; budget both visual forwards</td>
+<td><a href="https://openaccess.thecvf.com/content/CVPR2024/papers/Leng_Mitigating_Object_Hallucinations_in_Large_Vision-Language_Models_through_Visual_Contrastive_CVPR_2024_paper.pdf">CVPR2024 body</a>; author scripts Apache-2.0; original benchmark conditions apply</td>
+</tr>
+<tr>
+<td>OPERA protocol</td>
+<td>Four 7B backbones; 500 COCO val2014 images, output caps 64/512</td>
+<td>Matched beam-search baseline; distinguish text-context VG judges from image-input GPT-4V judges</td>
+<td>Beam 5, candidates 5, sigma 50, alpha 1, rollback limit 5, trigger 15; quote main-table S/I labels</td>
+<td><a href="https://arxiv.org/pdf/2311.17911v3">arXivv3</a>, <a href="https://github.com/shikiw/OPERA">author implementation</a>; code MIT; benchmark conditions apply separately</td>
+</tr>
+</tbody>
+</table>
+<h2 id="development-from-metrics-to-interventions">Development from metrics to interventions</h2>
+<p>CHAIR in 2018 shows that caption-similarity optimization can accompany worse object factuality: TopDown CIDEr 107.6→117.2 while CHAIR-S 8.4→13.6. POPE, first submitted 2023-05, makes absent-object sampling explicit. M-HalDetect, first submitted 2023-08, localizes spans and uses them for preference optimization. AMBER, VCD and OPERA, first submitted 2023-11, develop multi-dimensional evaluation, visual-counterfactual prediction and generation control. Separate first submission, read version and conference year. M-HalDetect’s formal publication date is 2024-03-24; POPE’s proceedings month is 2023-12; CHAIR’s proceedings month range spans 2018-10 through 11.</p>
+<h2 id="executable-common-protocols">Executable common protocols</h2>
+<p>For object presence, fix truth source, vocabulary and negative sampling, then report confusion matrices and the positive Yes/No class. For open descriptions, fix image, prompt, output cap and decoding, and report mention error, erroneous-response fraction, coverage and realized length together. Clear-image selection and restricted object vocabularies define scope. Attribute, relation, OCR and temporal errors require their corresponding annotations.</p>
+<p>For preference training, preserve image-group splits and ablate analysis-neutral versus analysis-negative labels. Place best-of-n candidates, lengths and reward-model cost in the inference budget. Match sampling or beam search when comparing VCD and OPERA, then count visual branches, candidate probes, rollback and wall time. OPERA v3 Section 4.2 has a formula/table-label conflict; explicitly identify numerical quotes as Table 1/2 S/I results.</p>
+</main></body></html>

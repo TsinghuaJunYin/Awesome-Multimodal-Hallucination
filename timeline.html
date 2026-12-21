@@ -1,0 +1,862 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Awesome Multimodal Hallucination</title><link rel="stylesheet" href="style.css"><style id="paper-figure-theme">
+:root{--fg:#202124;--blue:#0969DA;--soft:#fff}body{background:#fff!important;color:#202124!important}main{max-width:1060px;margin:32px auto 60px;padding:28px 42px;border:0!important;border-radius:0!important;box-shadow:none!important;background:#fff!important}h1,h2,h3,h4,h5,h6{color:#202124!important;border:0!important;box-shadow:none!important}a,a:visited,a strong,a b{color:#0969DA!important}p,li,small,.muted,.venue,.summary,.notes,.method-name,.group-count,.group-intro,.lead,.result{color:#202124}figure.paper-figure{display:block;margin:32px 0;padding:0;border:0!important;border-radius:0!important;box-shadow:none!important;background:transparent!important;break-inside:avoid}figure.paper-figure img{display:block;max-width:100%;width:auto;height:auto;margin:0 auto;border:0!important;border-radius:0!important;box-shadow:none!important;background:transparent!important}.figure-caption{font-size:14px;line-height:1.8;margin:14px 0 6px}.figure-credit{font-size:12px;margin:0 0 26px}.figure-credit a{color:#0969DA}.research-resources{margin:24px 0;font-size:14px;padding:0;border:0;background:transparent}.filter,.toolbar,.no-result,blockquote,.footer,.entry,.paper-group h3{border:0!important;border-radius:0!important;box-shadow:none!important;background:transparent!important}.filter{padding:0}blockquote{padding-left:0}code{background:transparent;border:0;border-radius:0}h1,h2{padding-bottom:0}.badge b,.badge span{background:transparent!important;color:#202124!important}.badge{border-radius:0}table{border-collapse:collapse}th,td{border-color:#d1d9e0}tr:nth-child(even){background:#fff}@media(max-width:700px){main{margin:0;padding:24px 18px;max-width:100%}.paper-figure{margin:26px 0}img{max-width:100%}.toolbar{max-width:100%}input,select{max-width:100%}}
+</style></head><body><main id="top"><h1 id="paper-timeline">Paper timeline</h1>
+<p><a href="README.html">Return to the catalogue</a></p>
+<p>Distinguish first preprints,other public records,conference dates and proceedings publication. Year-only entries retain unknown months. The index follows known dates;year-only records are grouped after dated records within their year. Individual analyses retain the separate preprint and formal dates.</p>
+<table>
+<thead>
+<tr>
+<th>Index date and basis</th>
+<th>Paper</th>
+<th>Development</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2018-09-06 · First arXiv submission</td>
+<td><a href="paper-notes.html#2018-09-chair">CHAIR</a></td>
+<td>Measure hallucinated object mentions and captions containing an object error, then compare architectures, objectives and compositional splits.</td>
+</tr>
+<tr>
+<td>2023-05-17 · First arXiv submission</td>
+<td><a href="paper-notes.html#2023-05-pope">POPE</a></td>
+<td>Probe object presence with balanced binary questions and random, popular or co-occurring absent-object negatives.</td>
+</tr>
+<tr>
+<td>2023-08-11 · First arXiv submission</td>
+<td><a href="paper-notes.html#2023-08-m-haldetect--fdpo">M-HalDetect / FDPO</a></td>
+<td>Annotate accurate, inaccurate and analysis spans; learn fine-grained rewards and a span-wise preference objective.</td>
+</tr>
+<tr>
+<td>2023-11-13 · First arXiv submission</td>
+<td><a href="paper-notes.html#2023-11-amber">AMBER</a></td>
+<td>Evaluate open descriptions and existence, attribute and contact-relation questions on one manually annotated image collection.</td>
+</tr>
+<tr>
+<td>2023-11-28 · First arXiv submission</td>
+<td><a href="paper-notes.html#2023-11-vcd">VCD</a></td>
+<td>Contrast predictions under original and noisy images with a plausibility cutoff to reduce prior-driven object errors.</td>
+</tr>
+<tr>
+<td>2023-11-29 · First arXiv submission</td>
+<td><a href="paper-notes.html#2023-11-opera">OPERA</a></td>
+<td>Penalize attention aggregation in beam search and roll back after repeated aggregation signals.</td>
+</tr>
+<tr>
+<td>2025-01-03 · First arXiv submission</td>
+<td><a href="paper-notes.html#2025-01-cmac--imd">CMAC / IMD</a></td>
+<td>Construct negative logits by degrading values at important cross-modal connections and calibrate visual-token positional spacing.</td>
+</tr>
+<tr>
+<td>2025-03-13 · First arXiv submission</td>
+<td><a href="paper-notes.html#2025-03-pm">PM</a></td>
+<td>Locate small visual evidence from the current generation state and increase its effective resolution through attention-guided nonuniform resampling. Compare local-detail gains together with spatial deformation and inference cost.</td>
+</tr>
+<tr>
+<td>2025-03-25 · First arXiv submission</td>
+<td><a href="paper-notes.html#2025-03-haven">HAVEN</a></td>
+<td>Benchmark video hallucination and separately train text-based reasoning revision and tool-based reasoning with retrievable frame evidence.</td>
+</tr>
+<tr>
+<td>2025-05-16 · First arXiv submission</td>
+<td><a href="paper-notes.html#2025-05-emotionhallucer">EmotionHallucer</a></td>
+<td>Separate emotion-psychology knowledge from emotion perception in text, images, audio and video. Paired basic/hallucinated questions test acceptance of grounded descriptions and rejection of distorted ones; PEP-MEK tests structured cues and self-explanation.</td>
+</tr>
+<tr>
+<td>2025-06-16 · First arXiv submission</td>
+<td><a href="paper-notes.html#2025-06-zina">ZINA</a></td>
+<td>Localize typed error spans and repair them with a detector, deterministic tagging and a reviewer.</td>
+</tr>
+<tr>
+<td>2025-06-22 · First arXiv submission</td>
+<td><a href="paper-notes.html#2025-06-postalign">PostAlign</a></td>
+<td>Learn masks/boxes and textual answers through a shared LOC grounding state, represent absent referents with REJ, and supervise SIMPLE/COMPLEX routing for optional rationales. Compare localization, rejection, reasoning and hallucination benchmarks separately.</td>
+</tr>
+<tr>
+<td>2025-06-26 · First arXiv submission</td>
+<td><a href="paper-notes.html#2025-06-hallusegbench--robustseg">HalluSegBench / RobustSeg</a></td>
+<td>Diagnose pixel-grounding hallucination with four image/query configurations,and measure invented masks alongside retained segmentation of real objects.</td>
+</tr>
+<tr>
+<td>2025-08-06 · First arXiv submission</td>
+<td><a href="paper-notes.html#2025-08-copo">COPO</a></td>
+<td>Estimate reasoning-token sufficiency and necessity and add both causal rewards to a GRPO-style token advantage.</td>
+</tr>
+<tr>
+<td>2025-08-29 · First arXiv submission</td>
+<td><a href="paper-notes.html#2025-08-elv-halluc">ELV-Halluc</a></td>
+<td>Contrast within-video and outside-video negative descriptions to probe event-level semantic binding,with explicit paired-question units and absolute-accuracy controls.</td>
+</tr>
+<tr>
+<td>2025-09-03 · First arXiv submission</td>
+<td><a href="paper-notes.html#2025-09-gacd">GACD</a></td>
+<td>Estimate visual, prompt and generated-text influence with gradients, then form object-aware negative guidance and adapt contrastive strength.</td>
+</tr>
+<tr>
+<td>2025-09-25 · First arXiv submission</td>
+<td><a href="paper-notes.html#2025-09-casal">CASAL</a></td>
+<td>Probe labeled inputs through repeated generation, turn differences between known/unknown residual means into offline representation targets, and train local MLP weights at a selected layer so that abstention in visual QA varies with the input.</td>
+</tr>
+<tr>
+<td>2025-09-29 · First arXiv submission</td>
+<td><a href="paper-notes.html#2025-09-ghost">GHOST</a></td>
+<td>Actively generate model-specific object-hallucination probes near target-absent images, retaining attack-pool denominators, detector uncertainty and conditional transfer rates.</td>
+</tr>
+<tr>
+<td>2025-09-29 · First arXiv submission</td>
+<td><a href="paper-notes.html#2025-09-scpo">SCPO</a></td>
+<td>Stage semantically similar but structurally different image-text preferences from easy through medium to hard,refresh the reference after each stage,and combine textual,visual and symmetric image/no-image relative-reward objectives.</td>
+</tr>
+<tr>
+<td>2025-10-11 · First arXiv submission</td>
+<td><a href="paper-notes.html#2025-10-functional-head-rescaling">Functional Head Rescaling</a></td>
+<td>Identify perception-oriented and reasoning-oriented heads from layer depth and visual-attention ratios, then rescale their outputs before projection.</td>
+</tr>
+<tr>
+<td>2025-10-18 · First arXiv submission</td>
+<td><a href="paper-notes.html#2025-10-shield">SHIELD</a></td>
+<td>Combine caption-conditioned residual token weighting, subtraction of mean noise features and an adversarial-image contrastive branch at the visual interface, keeping model weights fixed while accounting for preparation and decoding costs.</td>
+</tr>
+<tr>
+<td>2025-10-24 · First arXiv submission</td>
+<td><a href="paper-notes.html#2025-10-gift">GIFT</a></td>
+<td>Accumulate positive visual-attention changes at content words in the user query, then use a fixed saliency map to jointly adjust visual and query attention during generation. Compare localization, hallucination metrics and general capabilities separately.</td>
+</tr>
+<tr>
+<td>2025-11-13 · First arXiv submission</td>
+<td><a href="paper-notes.html#2025-11-rudder">RUDDER</a></td>
+<td>Extract a sample-specific residual direction during mandatory prefill and gate its injection into the answer residual stream.</td>
+</tr>
+<tr>
+<td>2025-11-25 · First arXiv submission</td>
+<td><a href="paper-notes.html#2025-11-vga">VGA</a></td>
+<td>Construct grounding from visual-token semantic logits and adapt guidance as regions are described.</td>
+</tr>
+<tr>
+<td>2025-11-30 · First arXiv submission</td>
+<td><a href="paper-notes.html#2025-11-lvlm-onpolicy">LVLM-OnPolicy</a></td>
+<td>Combine binary-error selection with off-policy then on-policy DPO,and emphasize boundary pairs through stop-gradient symmetric tie weights without claiming a perfect classifier.</td>
+</tr>
+<tr>
+<td>2025-12-04 · First arXiv submission</td>
+<td><a href="paper-notes.html#2025-12-arm-thinker">ARM-Thinker</a></td>
+<td>Train a multimodal reward model to crop,retrieve and verify before judging,with staged tool rewards;direct hallucination evidence comes from a VL-RewardBench subset.</td>
+</tr>
+<tr>
+<td>2025-12-04 · First arXiv submission</td>
+<td><a href="paper-notes.html#2025-12-santa">SANTA</a></td>
+<td>Combine model-generated negatives with object-track/action-phrase alignment,and separate original lexical scores from proposed weighted metrics.</td>
+</tr>
+<tr>
+<td>2025-12-04 · First arXiv submission</td>
+<td><a href="paper-notes.html#2025-12-season">SEASON</a></td>
+<td>Construct a temporally homogenized negative representation and allocate spatial/temporal contrast using frame-attention divergence, reporting deterministic task subsets and countervailing changes.</td>
+</tr>
+<tr>
+<td>2025-12-08 · First arXiv submission</td>
+<td><a href="paper-notes.html#2025-12-save">SAVE</a></td>
+<td>Train backbone/layer-specific SAEs to identify correct-versus-incorrect object-QA features,then add a decoder direction while budgeting calibration and SAE training.</td>
+</tr>
+<tr>
+<td>2025-12-30 · First arXiv submission</td>
+<td><a href="paper-notes.html#2025-12-dualityvidqa--dna-train">DualityVidQA / DNA-Train</a></td>
+<td>Train on same-question/different-answer original/countercommonsense videos and evaluate both-correct pairs;advantage-L1 balancing does not ensure equal gradient-vector contributions.</td>
+</tr>
+<tr>
+<td>2026-01-05 · First arXiv submission</td>
+<td><a href="paper-notes.html#2026-01-after">AFTER</a></td>
+<td>Build general activation directions from annotation-derived factual text versus images, then fit query-specific per-head offsets, separating factual preparation and online inference costs.</td>
+</tr>
+<tr>
+<td>2026-01-20 · First arXiv submission</td>
+<td><a href="paper-notes.html#2026-01-acg">ACG</a></td>
+<td>Reuse Q/K/V within one forward pass,mask visual keys for a contrastive surrogate and orthogonalize guidance,comparing full/early-layer cost and factuality.</td>
+</tr>
+<tr>
+<td>2026-01-28 · First arXiv submission</td>
+<td><a href="paper-notes.html#2026-01-sgrs--locore">SGRS / LocoRE</a></td>
+<td>Separate gradient-based candidate rejection from recent-output attention reinforcement, retaining historical-grounding assumptions, configuration discrepancies and prediction-index alignment.</td>
+</tr>
+<tr>
+<td>2026-01-29 · First arXiv submission</td>
+<td><a href="paper-notes.html#2026-01-mad">MAD</a></td>
+<td>Estimate whether a query requires audio, video or both, then weight modality-specific contrastive decoding signals.</td>
+</tr>
+<tr>
+<td>2026-01-31 · First arXiv submission</td>
+<td><a href="paper-notes.html#2026-01-omnivchall--tricd">OmniVCHall / TriCD</a></td>
+<td>OmniVCHall separates single and compositional video questions through minimal sufficient sets of evidence types. TriCD trains a perturbation controller and saliency gate for joint original, positive and negative decoding paths.</td>
+</tr>
+<tr>
+<td>2026-02-01 · First arXiv submission</td>
+<td><a href="paper-notes.html#2026-02-resdec">ResDec</a></td>
+<td>Reuse already computed historical logits to guide current decoding through a JSD-selected window, with measured latency/memory changes and explicit interpretation of candidate surprisal.</td>
+</tr>
+<tr>
+<td>2026-02-02 · First arXiv submission</td>
+<td><a href="paper-notes.html#2026-02-iris">IRIS</a></td>
+<td>Warm up through labeled SFT,rank self-generated candidates using image/text-only likelihood ratios between consecutive policies,and construct preferences with reference-answer restoration before iterative textual/visual preference and anchor optimization.</td>
+</tr>
+<tr>
+<td>2026-02-03 · First arXiv submission</td>
+<td><a href="paper-notes.html#2026-02-c3po">C3PO</a></td>
+<td>Compress self-generated CoTs for SFT,then combine GT-assisted CoT revision with visual/text-induced negatives and reasoning/joint-output preferences.</td>
+</tr>
+<tr>
+<td>2026-02-04 · First arXiv submission</td>
+<td><a href="paper-notes.html#2026-02-kvsmooth">KVSmooth</a></td>
+<td>Use the local rank of attention row entropy to adapt an EMA update of keys and values.</td>
+</tr>
+<tr>
+<td>2026-02-06 · First arXiv submission</td>
+<td><a href="paper-notes.html#2026-02-hidden-instability">Hidden-Instability</a></td>
+<td>Jointly report object-existence error direction, option scores, representation drift and vision-token structure to examine output/internal stability, including the hallucination–recall trade-off of conservative POPE answers.</td>
+</tr>
+<tr>
+<td>2026-02-10 · First arXiv submission</td>
+<td><a href="paper-notes.html#2026-02-scalpel">Scalpel</a></td>
+<td>Fit per-head Gaussian mixtures to trusted/perturbed activations,and steer online by matched-component mean differences,separating bridge theory from the implemented approximation.</td>
+</tr>
+<tr>
+<td>2026-02-21 · First arXiv submission</td>
+<td><a href="paper-notes.html#2026-02-mirror">MIRROR</a></td>
+<td>Connect answers, reflection, regional verification and revision into a stoppable visual feedback loop. ReflectV multi-turn supervision teaches when to verify, which object to inspect and how to revise from a marked image.</td>
+</tr>
+<tr>
+<td>2026-02-25 · First arXiv submission</td>
+<td><a href="paper-notes.html#2026-02-dmas">DMAS</a></td>
+<td>Retrieve truthfulness activation directions by question semantics and add a separately selected visual contrast direction to attention heads, combining both interventions during generation while keeping backbone weights fixed.</td>
+</tr>
+<tr>
+<td>2026-03-05 · First arXiv submission</td>
+<td><a href="paper-notes.html#2026-03-adaiat">AdaIAT</a></td>
+<td>Increase attention to generated history using layer-wise trigger thresholds and head-specific ratios, jointly evaluating object errors, object F1 and lexical diversity.</td>
+</tr>
+<tr>
+<td>2026-03-07 · First arXiv submission</td>
+<td><a href="paper-notes.html#2026-03-capl">CAPL</a></td>
+<td>Combine selective bidirectional cross-image attention with DPO and positive-response NLL, while retaining single-image error trade-offs and negative-label assumptions.</td>
+</tr>
+<tr>
+<td>2026-03-08 · First arXiv submission</td>
+<td><a href="paper-notes.html#2026-03-overthinking-score">Overthinking Score</a></td>
+<td>Detect object hallucinations from layer-wise candidate diversity and entropy even when the final prediction is confident.</td>
+</tr>
+<tr>
+<td>2026-03-11 · First arXiv submission</td>
+<td><a href="paper-notes.html#2026-03-cipher">CIPHER</a></td>
+<td>Build an offline low-rank subspace from diffusion-edited images with fixed captions,then remove its hidden-state components during token generation.</td>
+</tr>
+<tr>
+<td>2026-03-11 · First arXiv submission</td>
+<td><a href="paper-notes.html#2026-03-svc--crc">SVC + CRC</a></td>
+<td>Use augmented visual tokens for mid-layer memory and pruned visual tokens as negative probes for representation correction.</td>
+</tr>
+<tr>
+<td>2026-03-12 · First arXiv submission</td>
+<td><a href="paper-notes.html#2026-03-infact">INFACT</a></td>
+<td>Separate video-evidence faithfulness from world-knowledge factuality. Paired label-preserving perturbations and temporal disruption measure retention of correct answers and departure from the original answer as distinct behaviors.</td>
+</tr>
+<tr>
+<td>2026-03-17 · First arXiv submission</td>
+<td><a href="paper-notes.html#2026-03-lts-fs">LTS-FS</a></td>
+<td>Allocate existing Nullu/VTI steering across layers using labeled token/sentence attribution,with explicit layer-count,total-strength and coverage controls.</td>
+</tr>
+<tr>
+<td>2026-03-18 · First arXiv submission</td>
+<td><a href="paper-notes.html#2026-03-finer--finer-tuning">FINER / FINER-Tuning</a></td>
+<td>Test small semantic errors inside detailed queries with paired questions, then train preferences that support both confirmation and corrective rejection.</td>
+</tr>
+<tr>
+<td>2026-03-30 · First arXiv submission</td>
+<td><a href="paper-notes.html#2026-03-cdh-bench">CDH-Bench</a></td>
+<td>Ask identical questions on paired visible anomalies and commonsense images, separating accuracy, conditional degradation and error destinations.</td>
+</tr>
+<tr>
+<td>2026-03 · Proceedings month</td>
+<td><a href="paper-notes.html#2026-03-ghost-mrc">GHOST-MRC</a></td>
+<td>Group object/attribute/relation positives with three hard negatives per object,and clarify object-wise scoring separately from the distinct GHOST image-attack paper.</td>
+</tr>
+<tr>
+<td>2026-03 · Proceedings month</td>
+<td><a href="paper-notes.html#2026-03-halp">HALP</a></td>
+<td>Probe final-query representations before generation to predict a fixed answer-policy risk,separating AUROC,abstention precision and cross-task failures.</td>
+</tr>
+<tr>
+<td>2026-03 · Official record</td>
+<td><a href="paper-notes.html#2026-03-jompo">JoMPO</a></td>
+<td>Combine true-image/no-image/wrong-image listwise ranking for each fixed response with symmetric text DPO,to reduce a shortcut of merely rejecting corrupted images.</td>
+</tr>
+<tr>
+<td>2026-03 · Official record</td>
+<td><a href="paper-notes.html#2026-03-taco">TACO</a></td>
+<td>Decompose compound answers into atomic binary questions,and use paraphrase agreement and available output probabilities to support verification and revision.</td>
+</tr>
+<tr>
+<td>2026-04 · Conference month</td>
+<td><a href="paper-notes.html#2026-04-cat-po">Cat-PO</a></td>
+<td>Fuse image-attention mass, patch concentration and visual-semantic similarity into token weights applied separately to chosen/rejected reference-policy log-ratios and token KL. Compare preference ranking, visual relevance and factual correctness as distinct quantities.</td>
+</tr>
+<tr>
+<td>2026-04-01 · First arXiv submission</td>
+<td><a href="paper-notes.html#2026-04-flb">FLB</a></td>
+<td>Cache the initial vocabulary-logit vector and reuse it with an increasing weight, separating object-token anchoring from article effects and their task-dependent trade-offs.</td>
+</tr>
+<tr>
+<td>2026-04-03 · First arXiv submission</td>
+<td><a href="paper-notes.html#2026-04-hallucination-as-cue">Hallucination-as-Cue</a></td>
+<td>Corrupt modalities during training and testing while keeping final-answer rewards to diagnose whether reinforcement gains depend on visual evidence.</td>
+</tr>
+<tr>
+<td>2026-04-04 · First arXiv submission</td>
+<td><a href="paper-notes.html#2026-04-focus-matters">Focus Matters</a></td>
+<td>Separate attention routing from value content in vision encoders and test low-attention interventions with matched token budgets and teacher-forced object likelihoods.</td>
+</tr>
+<tr>
+<td>2026-04-06 · First arXiv submission</td>
+<td><a href="paper-notes.html#2026-04-adscgc">ADS/CGC</a></td>
+<td>Detect object-span hallucinations using patch-attention compactness and local token–patch compatibility, retaining annotation,base-rate and full-feature extraction conditions.</td>
+</tr>
+<tr>
+<td>2026-04-07 · First arXiv submission</td>
+<td><a href="paper-notes.html#2026-04-haloprobe">HaloProbe</a></td>
+<td>Include object-word position, repetition and first-occurrence status in detection; train a conditionally balanced classifier and a natural-distribution prior separately, then multiply and normalize their class probabilities. Use the scores to select generation candidates or mark objects for editing.</td>
+</tr>
+<tr>
+<td>2026-04-07 · First arXiv submission</td>
+<td><a href="paper-notes.html#2026-04-vl-mdr">VL-MDR</a></td>
+<td>Model task-relevant evaluation dimensions, response-level dimension scores and task weights separately. Use the decomposed reward to construct preference pairs and assess downstream DPO alignment under the MMHal protocol.</td>
+</tr>
+<tr>
+<td>2026-04-09 · First arXiv submission</td>
+<td><a href="paper-notes.html#2026-04-3d-vcd">3D-VCD</a></td>
+<td>Contrast structured object-centric3D scene/task contexts at decoding time,with separate object/state errors and per-step dual-stream costs.</td>
+</tr>
+<tr>
+<td>2026-04-15 · First arXiv submission</td>
+<td><a href="paper-notes.html#2026-04-acpo">ACPO</a></td>
+<td>Supervise audio attribution and sensitivity to audio swaps separately, reducing visually induced sound claims while tracking video-side content costs.</td>
+</tr>
+<tr>
+<td>2026-04-16 · First arXiv submission</td>
+<td><a href="paper-notes.html#2026-04-mm-aqa">MM-AQA</a></td>
+<td>Jointly evaluate correct answers on answerable inputs and abstention under insufficient evidence, pricing verifier-driven accuracy/coverage and call budgets.</td>
+</tr>
+<tr>
+<td>2026-04-20 · Publication date</td>
+<td><a href="paper-notes.html#2026-04-slt-reliability">SLT Reliability</a></td>
+<td>Estimate sign-translation risk through true/no/wrong-video sensitivity and probability comparisons,with explicit reference-content proxy labels.</td>
+</tr>
+<tr>
+<td>2026-04-20 · Formal publication date</td>
+<td><a href="paper-notes.html#2026-04-dscr">DSCR</a></td>
+<td>Remixes visual KV caches using monocular depth and spatial proximity, comparing geometric smoothing, object hallucination, coverage/recall and end-to-end inference cost.</td>
+</tr>
+<tr>
+<td>2026-04-20 · Formal publication date</td>
+<td><a href="paper-notes.html#2026-04-age">AGE</a></td>
+<td>Builds a visual direction from attention differences between annotated real/hallucinated object mentions, adds it to late-layer visual aggregation and reinforces middle-layer text aggregation for LLaVA.</td>
+</tr>
+<tr>
+<td>2026-04-20 · Formal publication date</td>
+<td><a href="paper-notes.html#2026-04-freak">FREAK</a></td>
+<td>Builds fine-grained hallucination evaluation through normal-image generation followed by local counter-commonsense edits, separating commonsense errors, other errors, option-order stability and reasoning-prefix diagnostics.</td>
+</tr>
+<tr>
+<td>2026-04-20 · Formal publication date</td>
+<td><a href="paper-notes.html#2026-04-vgmed--vgrefine">VGMED / VGRefine</a></td>
+<td>Medical visual-grounding background: expert-screened regional questions and attention-alignment metrics diagnose evidence localization, while cross-domain head selection and question-to-image gating improve medical VQA. Listed separately as diagnostic background.</td>
+</tr>
+<tr>
+<td>2026-04-28 · First arXiv submission</td>
+<td><a href="paper-notes.html#2026-04-pti">PTI</a></td>
+<td>Shift visual and textual KV-cache entries once after prefill, separating intervention construction from autoregressive decoding.</td>
+</tr>
+<tr>
+<td>2026-05-12 · First arXiv submission</td>
+<td><a href="paper-notes.html#2026-05-inslen">InsLen</a></td>
+<td>Use instruction-token Logit Lens object confidence to calibrate local image similarity,and combine it with relative distances between answer-object and high-confidence instruction states for training-free per-object hallucination detection.</td>
+</tr>
+<tr>
+<td>2026-05-13 · First arXiv submission</td>
+<td><a href="paper-notes.html#2026-05-dualpath">DualPath</a></td>
+<td>Probe grounding and hallucination pathways across five backbones with matched component scaling,static directions and random controls,including transfer across error types.</td>
+</tr>
+<tr>
+<td>2026-05-13 · First arXiv submission</td>
+<td><a href="paper-notes.html#2026-05-hard-grounding-preferences">Hard Grounding Preferences</a></td>
+<td>Refine only a decoder under a fixed visual pathway using semantically close preferences that distinguish evidence support, overclaiming and unnecessary refusal.</td>
+</tr>
+<tr>
+<td>2026-05-15 · First arXiv submission</td>
+<td><a href="paper-notes.html#2026-05-group-revision">Group Revision</a></td>
+<td>Recover hard-case learning signals through groups of revisions and assess object-level reasoning mismatches alongside spatial grounding.</td>
+</tr>
+<tr>
+<td>2026-05-26 · First arXiv submission</td>
+<td><a href="paper-notes.html#2026-05-quack">QUACK</a></td>
+<td>Audit multimodal agents’ location, sighting and activity claims against replayable engine trajectories. Separate game outcomes, behavioral trajectories and statement grounding, with distinct measures for spatial hallucination, accusation evidence and strategic falsehoods.</td>
+</tr>
+<tr>
+<td>2026-05-27 · First arXiv submission</td>
+<td><a href="paper-notes.html#2026-05-cas">CAS</a></td>
+<td>Fit signed context directions along two conflict axes,and show model-dependent counterexamples to universally increasing visual reliance.</td>
+</tr>
+<tr>
+<td>2026-05-29 · First arXiv submission</td>
+<td><a href="paper-notes.html#2026-05-ic-vco">IC-VCO</a></td>
+<td>Place original and edited images in one shared context and compare responses under a fixed target-image anchor. Connect multi-image training to single-image inference through dual-gated preference distillation,and construct fine-grained negatives with localized visual editing.</td>
+</tr>
+<tr>
+<td>2026-05-30 · First arXiv submission</td>
+<td><a href="paper-notes.html#2026-05-mm-snowball">MM-Snowball</a></td>
+<td>Construct visual-QA trajectories with fixed erroneous histories, measure resistance to false premises through joint cross-turn success, and intervene through entropy-triggered visual reinjection and logit blending of contextual and history-free visual streams.</td>
+</tr>
+<tr>
+<td>2026-06-02 · First arXiv submission</td>
+<td><a href="paper-notes.html#2026-06-p2-dpo">P2-DPO</a></td>
+<td>Generate two preference types from reference-model responses under enhanced, erased and noisy visual contexts, then train LoRA with original-image DPO, noisy-image DPO and a cross-context calibration loss, balancing the objectives through a CLIP-score ratio.</td>
+</tr>
+<tr>
+<td>2026-06-22 · First arXiv submission</td>
+<td><a href="paper-notes.html#2026-06-motionhalluc--ppv">MotionHalluc / PPV</a></td>
+<td>Diagnose paired-motion direction,body-part attribution and phase alignment,then verify judgments using executable kinematic measurements.</td>
+</tr>
+<tr>
+<td>2026-06-29 · First arXiv submission</td>
+<td><a href="paper-notes.html#2026-06-oppo">OPPO</a></td>
+<td>Learn an ordered visual-evidence preference for one faithful response under attention-warped,anchored and degraded images,with span/token objectives.</td>
+</tr>
+<tr>
+<td>2026-06-30 · First arXiv submission</td>
+<td><a href="paper-notes.html#2026-06-vidpair-halluc">VidPair-Halluc</a></td>
+<td>Hold backgrounds approximately similar while changing foreground facts or event order, testing whether answers track the queried difference across video pairs.</td>
+</tr>
+<tr>
+<td>2026-07 · Formal publication date</td>
+<td><a href="paper-notes.html#2026-07-vl-calibration">VL-Calibration</a></td>
+<td>Separates confidence in visual descriptions from logical reasoning, constructs relative visual-certainty supervision from image-perturbation KL and token entropy, and applies bounded reweighting to negative-advantage tokens in the visual segment.</td>
+</tr>
+<tr>
+<td>2026-07 · Conference month</td>
+<td><a href="paper-notes.html#2026-07-medical-depo">Medical-DEPO</a></td>
+<td>Combine medical image/query perturbation, epoch-wise negative-response refresh and sample reweighting within DPO to study visual grounding and clinical hallucination in medical VQA and report generation.</td>
+</tr>
+<tr>
+<td>2026-07-01 · First arXiv submission</td>
+<td><a href="paper-notes.html#2026-07-mohallbench">MoHallBench</a></td>
+<td>Separate action recognition from rejection of absent actions using co-occurrence priors, missing outcomes and fine-grained similarity, with paired query wording.</td>
+</tr>
+<tr>
+<td>2026-07-30 · First arXiv submission</td>
+<td><a href="paper-notes.html#2026-07-igs--vgd">IGS / VGD</a></td>
+<td>Fit a sparse signed image/sink grounding-risk probe and use calibrated local rollback to expose a hallucination–coverage operating curve.</td>
+</tr>
+<tr>
+<td>2026-07 · Official record</td>
+<td><a href="paper-notes.html#2026-07-ahead">AHEAD</a></td>
+<td>Train two shared networks from labeled visual-alignment and language-promotion proxies to reweight heads dynamically,separating operations from energy analogies.</td>
+</tr>
+<tr>
+<td>2026-07 · Proceedings month</td>
+<td><a href="paper-notes.html#2026-07-vlm-deflectionbench">VLM-DeflectionBench</a></td>
+<td>Compare warranted abstention under insufficient retrieval with over-abstention under gold evidence using four evidence conditions for the same knowledge-intensive questions.</td>
+</tr>
+<tr>
+<td>2026-07 · Conference month</td>
+<td><a href="paper-notes.html#2026-07-doubt">DOUBT</a></td>
+<td>Sample direct and object-bridged answers separately and use concentration of normalized sentence embeddings to estimate trustworthiness.</td>
+</tr>
+<tr>
+<td>2026-07 · Proceedings month</td>
+<td><a href="paper-notes.html#2026-07-dive">DiVE</a></td>
+<td>Extract a local visual contribution from fixed within-layer attention, rerun the final block for a reference, and preserve candidate-set mass during likelihood-ratio calibration.</td>
+</tr>
+<tr>
+<td>2026-07 · Conference month</td>
+<td><a href="paper-notes.html#2026-07-ilvad">ILVAD</a></td>
+<td>Use inter-layer changes in early-token visual saliency to identify evidence, then enhance its visual attention and related textual attention.</td>
+</tr>
+<tr>
+<td>2026-07 · Proceedings month</td>
+<td><a href="paper-notes.html#2026-07-halluaudio">HalluAudio</a></td>
+<td>Separate audio-grounded accuracy, affirmative bias and false refusals across speech, environmental sound and music.</td>
+</tr>
+<tr>
+<td>2026-07 · Official record</td>
+<td><a href="paper-notes.html#2026-07-cei">CEI</a></td>
+<td>Anchor generation to the initial image/text prompt final-layer state,and separate static mixing from a two-forward risk controller.</td>
+</tr>
+<tr>
+<td>2026-07 · Official record</td>
+<td><a href="paper-notes.html#2026-07-knowdr-rec">KnowDR-REC</a></td>
+<td>Audit external-fact reasoning,person localization and no-match rejection separately,so correct boxes cannot conceal incorrect entities or relations.</td>
+</tr>
+<tr>
+<td>2026-07 · Proceedings month</td>
+<td><a href="paper-notes.html#2026-07-lad">LAD</a></td>
+<td>Inject a sink-aware visual drift into attention logits,with gated deterministic prefill andstochastic decoding,while separating the operational update from sampling interpretations.</td>
+</tr>
+<tr>
+<td>2026-07 · Proceedings month</td>
+<td><a href="paper-notes.html#2026-07-pih-heads">PIH Heads</a></td>
+<td>Induce textual overcounting on baseline-correct images and test selected attention heads by mean ablation and color-task transfer.</td>
+</tr>
+<tr>
+<td>2026-07 · Proceedings month</td>
+<td><a href="paper-notes.html#2026-07-ars-rve">ARS-RVE</a></td>
+<td>Identify action-sensitive heads with counterfactual verbs and enhance visual regions after suppressing background-sensitive evidence.</td>
+</tr>
+<tr>
+<td>2026-07 · Proceedings month</td>
+<td><a href="paper-notes.html#2026-07-dochallu">DocHallu</a></td>
+<td>Measure completion of invisible document content with original/damaged pairs,and separate unanimous human-positive rates,activation-patching probes and filtering coverage.</td>
+</tr>
+<tr>
+<td>2026-07 · Official record</td>
+<td><a href="paper-notes.html#2026-07-daid">DAID</a></td>
+<td>Choose positive/negative intermediate-layer anchors from token-wise visual attention,and combine their logits with final-layer decoding.</td>
+</tr>
+<tr>
+<td>2026-07 · Proceedings month</td>
+<td><a href="paper-notes.html#2026-07-visalign">VisAlign</a></td>
+<td>Concatenate global visual means to each text embedding and project back,measuring cross-backbone and sequential-action capability costs.</td>
+</tr>
+<tr>
+<td>2026-07 · Proceedings month</td>
+<td><a href="paper-notes.html#2026-07-havae--habi">HAVAE / HABI</a></td>
+<td>Identify inert visual tokens from cross-layer vocabulary traces, select heads using grounded-object non-hijacked attention, and reinforce their visual weights.</td>
+</tr>
+<tr>
+<td>2026-07 · Conference month</td>
+<td><a href="paper-notes.html#2026-07-vgr">VGR</a></td>
+<td>Localize unstable spans from denoising confidence trajectories and revise them in place with global/local visual evidence.</td>
+</tr>
+<tr>
+<td>2026-08-21 · First arXiv submission</td>
+<td><a href="paper-notes.html#2026-08-re3cap">Re3Cap</a></td>
+<td>Use semantic agreement and disagreement between image- and caption-retrieved descriptions to generate KEEP/ADD/REMOVE guidance, then train a caption policy without retrieval inputs from guided refinement rollouts, examining detail coverage and potential hallucination.</td>
+</tr>
+<tr>
+<td>2026-08-23 · First arXiv submission</td>
+<td><a href="paper-notes.html#2026-08-cacd">CACD</a></td>
+<td>Use positional support from committed neighbors to change token commitment order in diffusion MLLMs. A global candidate pool, dynamic threshold and EOS suppression improve long-answer coherence and object faithfulness.</td>
+</tr>
+<tr>
+<td>2026-08-28 · First arXiv submission</td>
+<td><a href="paper-notes.html#2026-08-dac">DAC</a></td>
+<td>Trigger residual compensation from layer/token feature-softmax JS divergence,and report near-baseline cost alongside output-coverage tradeoffs.</td>
+</tr>
+<tr>
+<td>2026-08-30 · First arXiv submission</td>
+<td><a href="paper-notes.html#2026-08-infuse">INFUSE</a></td>
+<td>Stabilize representations within each modality before cross-modal alignment, distinguishing perturbation-relative output stability from absolute hallucination reduction.</td>
+</tr>
+<tr>
+<td>2026-08-31 · First arXiv submission</td>
+<td><a href="paper-notes.html#2026-08-mioh">MIOH</a></td>
+<td>Cross object tasks with multi-image reasoning patterns and adversarial pressure to diagnose counting, attribute binding and spatial errors.</td>
+</tr>
+<tr>
+<td>2026-09-01 · First arXiv submission</td>
+<td><a href="paper-notes.html#2026-09-reassesshalvlm">ReassessHalVLM</a></td>
+<td>Audit error,information retention and capability jointly across inference interventions,retaining Pareto counterexamples andconfiguration-specific comparisons.</td>
+</tr>
+<tr>
+<td>2026-09-01 · First arXiv submission</td>
+<td><a href="paper-notes.html#2026-09-diffusion-reliability">Diffusion Reliability</a></td>
+<td>Evaluate object hallucination, linguistic errors, demographic-label agreement and answer-length bias across six diffusion vision-language models, with frozen-weight decoding controls for fluency and factual support.</td>
+</tr>
+<tr>
+<td>2026-09-02 · First arXiv submission</td>
+<td><a href="paper-notes.html#2026-09-cadmp">CADMP</a></td>
+<td>Combines adjacent-layer visual-attention KL drift with the same token’s sensitivity to targeted masking, supplying protocols for object, attribute and relation hallucination detection.</td>
+</tr>
+<tr>
+<td>2026-09-18 · First arXiv submission</td>
+<td><a href="paper-notes.html#2026-09-vidomni-bench">VidOmni-Bench</a></td>
+<td>Decomposes video hallucination into sentence-wise verification of dense event descriptions, diagnosing missed detections by video dynamics, duration and caption source.</td>
+</tr>
+<tr>
+<td>2026-09-24 · First arXiv submission</td>
+<td><a href="paper-notes.html#2026-09-vq-routing-circuit">VQ Routing Circuit</a></td>
+<td>Use a three-gate architecture diagnostic and frozen-backbone projector controls to locate early VQ routing, separating binary calibration from caption factuality.</td>
+</tr>
+<tr>
+<td>2026-09-29 · Proceedings-volume publication</td>
+<td><a href="paper-notes.html#2026-09-meda">MEDA</a></td>
+<td>Inject imaging-manifestation knowledge and principle-ordered reference reports on an offline construction set,derive two mean activation differences,and sparsely edit medical vision-language attention heads for cross-dataset VQA and report generation.</td>
+</tr>
+<tr>
+<td>2026-10 · Conference month</td>
+<td><a href="paper-notes.html#2026-10-prive-bench">PriVE-Bench</a></td>
+<td>Uses original/counterfactual pairs and fixed evidence views to distinguish correct, prior-following and other responses, checking whether tools turn prior-consistent errors into correct answers.</td>
+</tr>
+<tr>
+<td>2026-10 · Conference month</td>
+<td><a href="paper-notes.html#2026-10-provena-med">PROVENA-MED</a></td>
+<td>Decompose multimodal clinical answers into claims with typed evidence IDs. Evaluate resolvability, support, model sensitivity, coverage, diagnosis and rule-based safety separately, alongside budgeted evidence requests.</td>
+</tr>
+<tr>
+<td>2026-10-02 · First arXiv submission</td>
+<td><a href="paper-notes.html#2026-10-red">RED</a></td>
+<td>Use a common question-only reference to select and reinforce audio,video or residual audio–visual predictive contributions,with separate centering and intervention controls.</td>
+</tr>
+<tr>
+<td>2026-10-08 · First arXiv submission</td>
+<td><a href="paper-notes.html#2026-10-aims">AIMS</a></td>
+<td>Steer queries with visual, prefilled-text and generated-context prototypes to test how multiple context sources affect hallucination.</td>
+</tr>
+<tr>
+<td>2026-10-10 · First arXiv submission</td>
+<td><a href="paper-notes.html#2026-10-pvfh-bench">PVFH-Bench</a></td>
+<td>Pair true and confusable absent objects within images to separate recognition, confusion and false-premise pressure, then audit judging and regional attention.</td>
+</tr>
+<tr>
+<td>2026-10-19 · First arXiv submission</td>
+<td><a href="paper-notes.html#2026-10-internal-signal-audit">Internal-Signal Audit</a></td>
+<td>Audit seven internal detectors using token-position,blank-image and small-object-first controls,and quantify complementary signals.</td>
+</tr>
+<tr>
+<td>2026-10-26 · First arXiv submission</td>
+<td><a href="paper-notes.html#2026-10-halmes">HALMES</a></td>
+<td>Detect precursor token segments and gate contrastive decoding with a learned risk score.</td>
+</tr>
+<tr>
+<td>2026-10 · Official record</td>
+<td><a href="paper-notes.html#2026-10-sare">SARE</a></td>
+<td>Evaluate whether object-hallucination suppression persists after relearning, later fine-tuning and adversarial prompts.</td>
+</tr>
+<tr>
+<td>2026-10 · Proceedings month</td>
+<td><a href="paper-notes.html#2026-10-sheep">SHEEP</a></td>
+<td>Compare random, model-prescreened and human-written hallucination sources in a multilingual character-span benchmark.</td>
+</tr>
+<tr>
+<td>2026-10 · Proceedings month</td>
+<td><a href="paper-notes.html#2026-10-clinhallu">ClinHallu</a></td>
+<td>Use reference-stage replacement for conditional V/K/R error rates, paired answer fixes/breaks and trace-supervision comparisons.</td>
+</tr>
+<tr>
+<td>2026-10 · Proceedings month</td>
+<td><a href="paper-notes.html#2026-10-cluetracer">ClueTracer</a></td>
+<td>Trace question-relevant attention through an initial reasoning chain to image patches, then revisit the image with focused crops; distinguish labeled layer calibration from online region selection.</td>
+</tr>
+<tr>
+<td>2026-10 · Proceedings month</td>
+<td><a href="paper-notes.html#2026-10-cfvi">CFVI</a></td>
+<td>Select visual tokens whose within-layer alignment changes sign from anchor to final layer, then inject weighted anchor representations into final generation states.</td>
+</tr>
+<tr>
+<td>2026-10 · Proceedings month</td>
+<td><a href="paper-notes.html#2026-10-countervid--mixdpo">CounterVid / MixDPO</a></td>
+<td>Generate different actions/orderings from a common anchor and jointly train output preferences and fixed-answer visual preferences.</td>
+</tr>
+<tr>
+<td>2026-10 · Official record</td>
+<td><a href="paper-notes.html#2026-10-eca">ECA</a></td>
+<td>Evaluate unsupported claims that trigger actions,and separate evidence-extractor reliability from deterministic authorization.</td>
+</tr>
+<tr>
+<td>2026-10 · Official record</td>
+<td><a href="paper-notes.html#2026-10-lens">LENS</a></td>
+<td>Combine constrained cross-view stability with medical preference learning and token decoding, retaining stable-error and missed-finding boundaries.</td>
+</tr>
+<tr>
+<td>2026-10 · Proceedings month</td>
+<td><a href="paper-notes.html#2026-10-medf2route">MedF2Route</a></td>
+<td>Route clinical claims to patient text,images or medical knowledge so that general plausibility and patient-specific support are evaluated with their corresponding evidence.</td>
+</tr>
+<tr>
+<td>2026-10 · Proceedings month</td>
+<td><a href="paper-notes.html#2026-10-bracs">BRACS</a></td>
+<td>Trigger an analytic hidden-state correction from mean pre-softmax visual energy,with explicit linear-interface,threshold-residual and parameter-selection conditions.</td>
+</tr>
+<tr>
+<td>2026-10 · Proceedings month</td>
+<td><a href="paper-notes.html#2026-10-glvac">GLVAC</a></td>
+<td>Compute a second visual-attention path only after an entropy trigger,andadopt it only when its maximum vocabulary probability exceeds the global path.</td>
+</tr>
+<tr>
+<td>2026-10 · Official record</td>
+<td><a href="paper-notes.html#2026-10-omnihallu">OmniHallu</a></td>
+<td>Unify six cross-modal detection tasks with atomic claims,modality experts and an aggregator,and train a verifier to select when expensive experts are needed.</td>
+</tr>
+<tr>
+<td>2026-10 · Proceedings month</td>
+<td><a href="paper-notes.html#2026-10-omnihalluc-l--mprc">OmniHalluc-L / MPRC</a></td>
+<td>Use hidden supported/counterfactual pairs over real evidence to measure long audio-video misbinding and calibrate frozen-backbone judgments.</td>
+</tr>
+<tr>
+<td>2026-10 · Proceedings month</td>
+<td><a href="paper-notes.html#2026-10-eviamad">EVIAMAD</a></td>
+<td>Expose global/detail disagreements,then anchor reflection with a predicted crop and selected guidance tokens while reallocating sink attention.</td>
+</tr>
+<tr>
+<td>2026-10 · Proceedings month</td>
+<td><a href="paper-notes.html#2026-10-rot">ROT</a></td>
+<td>Trigger middle-layer directional steering from separately normalized modality contexts, followed by representation smoothing in later layers.</td>
+</tr>
+<tr>
+<td>2026-10 · Proceedings month</td>
+<td><a href="paper-notes.html#2026-10-rvsd">RVSD</a></td>
+<td>Retain pruned visual tokens in an internal deferred bank and use intermediate entropy to trigger one retrieval/temporary Gram-map injection.</td>
+</tr>
+<tr>
+<td>2026-10 · Proceedings month</td>
+<td><a href="paper-notes.html#2026-10-rc-dpo">RC-DPO</a></td>
+<td>Add a preference for the same preferred answer under good versus bad reasoning conditions alongside whole-response DPO.</td>
+</tr>
+<tr>
+<td>2026-10 · Proceedings month</td>
+<td><a href="paper-notes.html#2026-10-mvh-bench--rscd">MVH-Bench / RSCD</a></td>
+<td>Separate cross-instance from cross-view misbinding, then contrast clean decoding with a middle-layer query-context disruption branch.</td>
+</tr>
+<tr>
+<td>2026-10 · Proceedings month</td>
+<td><a href="paper-notes.html#2026-10-tiger">TIGER</a></td>
+<td>Isolate observation and output-claim extraction, then schedule local repair by graph support/conflict and coreference risk.</td>
+</tr>
+<tr>
+<td>2026-10 · Proceedings month</td>
+<td><a href="paper-notes.html#2026-10-target-binding">Target-Binding</a></td>
+<td>Separate globally unsupported negatives from objects supported only by distractor images, using paired removal and channel controls to diagnose source binding.</td>
+</tr>
+<tr>
+<td>2026-10 · Proceedings month</td>
+<td><a href="paper-notes.html#2026-10-viser">VisER</a></td>
+<td>Combine object-specific image evidence with image-versus-prefix reliance to detect scene-compatible unsupported mentions.</td>
+</tr>
+<tr>
+<td>2026-10 · Official record</td>
+<td><a href="paper-notes.html#2026-10-safe">SAFE</a></td>
+<td>Probe visual dependence through token log-probability differences,and distinguish beam-search and sampling suppression heuristics.</td>
+</tr>
+<tr>
+<td>2026-10 · Proceedings month</td>
+<td><a href="paper-notes.html#2026-10-yard">YARD</a></td>
+<td>Share roughly one-third of decoder depth before branching; a register-conditioned suffix removes patches while retaining image context and reduces repeated-prefix cost.</td>
+</tr>
+<tr>
+<td>2026-11-03 · First arXiv submission</td>
+<td><a href="paper-notes.html#2026-11-vigor">VIGOR</a></td>
+<td>Order masked positions by visual confidence gain so that supported commitments enter the context earlier.</td>
+</tr>
+<tr>
+<td>2026-11-16 · First arXiv submission</td>
+<td><a href="paper-notes.html#2026-11-beyond-seeing">Beyond Seeing</a></td>
+<td>Study judged preference retention, chosen-answer repair and severity margins while preserving benchmark-dependent and negative results.</td>
+</tr>
+<tr>
+<td>2026-11-19 · First arXiv submission</td>
+<td><a href="paper-notes.html#2026-11-sgtd">SGTD</a></td>
+<td>Selectively reduce unsupported historical answers while preserving factual dialogue context.</td>
+</tr>
+<tr>
+<td>2026-11-19 · First arXiv submission</td>
+<td><a href="paper-notes.html#2026-11-beyond-brevity-audit">Beyond-Brevity Audit</a></td>
+<td>Separate old hallucination removal into position-matched pruning andprobe-reproducible remainder,andprice preference labels against matched-recall/random controls.</td>
+</tr>
+<tr>
+<td>2026-11-25 · First arXiv submission</td>
+<td><a href="paper-notes.html#2026-11-eva">EVA</a></td>
+<td>Combine iterative tool replanning,same-evidence answer verification and fast/slow routing,with matched-tool and matched-evidence controls.</td>
+</tr>
+<tr>
+<td>2026-11-25 · First arXiv submission</td>
+<td><a href="paper-notes.html#2026-11-seam">SEAM</a></td>
+<td>Constrain target-specific dual-loop probing by validity gates and freeze trajectory-derived construction rules after validation.</td>
+</tr>
+<tr>
+<td>2026-11-26 · First arXiv submission</td>
+<td><a href="paper-notes.html#2026-11-live--map">LIVE / MAP</a></td>
+<td>Evaluate six visual tasks in similar and diverse four-image contexts, equally weighting target-subset granularities.</td>
+</tr>
+<tr>
+<td>2026-11-30 · First arXiv submission</td>
+<td><a href="paper-notes.html#2026-11-tripo">TRIPO</a></td>
+<td>Combine a learned preference-flip matrix with reward-margin-adaptive GCE to examine hallucination/coverage trade-offs under imperfect labels.</td>
+</tr>
+<tr>
+<td>2026-11 · Official record</td>
+<td><a href="paper-notes.html#2026-11-cgvr">CGVR</a></td>
+<td>Trigger cross-checking with explicit contradictions,and combine a separate visual-verification channel with candidate-score voting.</td>
+</tr>
+<tr>
+<td>2026-11 · Official record</td>
+<td><a href="paper-notes.html#2026-11-perceptionreasoning-rewards">Perception–Reasoning Rewards</a></td>
+<td>Compare six rewards on deterministically text-renderable visual puzzles to separate perception and calculation failures,and show that format/long-reasoning rewards do not directly supervise visual fidelity.</td>
+</tr>
+<tr>
+<td>2026-11 · Official record</td>
+<td><a href="paper-notes.html#2026-11-k-prism">K-Prism</a></td>
+<td>Diagnose factual,reasoning and misleading questions under shared Korean evidence,and test explicit uncertainty choices after evidence removal.</td>
+</tr>
+<tr>
+<td>2026-11 · Official record</td>
+<td><a href="paper-notes.html#2026-11-grounding-guided-heads">Grounding-guided Heads</a></td>
+<td>Select visual-sensitive trigger heads and hallucination heads separately offline,then gate suppression per token.</td>
+</tr>
+<tr>
+<td>2026 · Publication year</td>
+<td><a href="paper-notes.html#2026-attention-never-lie">Attention Never Lie</a></td>
+<td>Train a sliding-window classifier on visual-attention distributions and use it to rank block-level candidate continuations.</td>
+</tr>
+<tr>
+<td>2026 · Publication year</td>
+<td><a href="paper-notes.html#2026-causallens">CausalLens</a></td>
+<td>Separate visual, textual and system contributions within attention heads, strengthen visually sensitive heads and correct the projected residual.</td>
+</tr>
+<tr>
+<td>2026 · Publication year</td>
+<td><a href="paper-notes.html#2026-enar">EnAR</a></td>
+<td>Use diffusion-prior impressions and uncertainty to localize counterfactual regions, then contrast original and locally padded inputs.</td>
+</tr>
+<tr>
+<td>2026 · Publication year</td>
+<td><a href="paper-notes.html#2026-gui-hallubench">GUI-HalluBench</a></td>
+<td>Separate confusion among existing GUI elements from fabricated absent targets, measuring parsing, localization and explicit rejection in English and Chinese.</td>
+</tr>
+<tr>
+<td>2026 · Official year;month unspecified</td>
+<td><a href="paper-notes.html#2026-oscar">OSCAR</a></td>
+<td>Generate iterative DPO preferences with sentence-level search and an annotated-object gate,exposing self-evaluation,labels and coverage costs.</td>
+</tr>
+<tr>
+<td>2026 · Publication year</td>
+<td><a href="paper-notes.html#2026-pas">PAS</a></td>
+<td>Use attention from a predicted object to the preceding generated prefix as a training-free detection score.</td>
+</tr>
+<tr>
+<td>2026 · Publication year</td>
+<td><a href="paper-notes.html#2026-svhalluc">SVHalluc</a></td>
+<td>Separate semantic correspondence between speech and visual events from their relative temporal alignment.</td>
+</tr>
+<tr>
+<td>2026 · Publication year</td>
+<td><a href="paper-notes.html#2026-sadt--llcc">SADT / LLCC</a></td>
+<td>Check whether strongly attended image states decode to semantics compatible with an output object, then use masking behavior to choose a mitigation route.</td>
+</tr>
+<tr>
+<td>2026 · Publication year</td>
+<td><a href="paper-notes.html#2026-ch-risk--ch-m">CH-Risk / CH-M</a></td>
+<td>Diagnose combinations of individually real but temporally incompatible events, then gate a two-stage attention correction with frame-level risk.</td>
+</tr>
+<tr>
+<td>2026-12-02 · First arXiv submission</td>
+<td><a href="paper-notes.html#2026-12-hart">HART</a></td>
+<td>Retain generated-token NLL with mass-preserving exponential decay, combine it with current-object uncertainty, and separate position and actual-history contributions through controlled scoring baselines.</td>
+</tr>
+<tr>
+<td>2026-12-02 · First arXiv submission</td>
+<td><a href="paper-notes.html#2026-12-james">JAMES</a></td>
+<td>J-List uses visual patches as Jacobian sources and object-list responses as targets; JAMES combines layer-wise visual evidence with the textual state at each mention to detect object hallucinations.</td>
+</tr>
+<tr>
+<td>2026-12-03 · First arXiv submission</td>
+<td><a href="paper-notes.html#2026-12-mdas">MDAS</a></td>
+<td>Separately estimates audio and visual consistency directions and injects them into a frozen audiovisual model with layer-specific and input-dependent weights, connecting evidence attribution across question answering and description.</td>
+</tr>
+</tbody>
+</table>
+</main></body></html>

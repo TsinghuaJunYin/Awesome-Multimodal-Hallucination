@@ -1,0 +1,90 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Awesome Multimodal Hallucination</title><link rel="stylesheet" href="style.css"><style id="paper-figure-theme">
+:root{--fg:#202124;--blue:#0969DA;--soft:#fff}body{background:#fff!important;color:#202124!important}main{max-width:1060px;margin:32px auto 60px;padding:28px 42px;border:0!important;border-radius:0!important;box-shadow:none!important;background:#fff!important}h1,h2,h3,h4,h5,h6{color:#202124!important;border:0!important;box-shadow:none!important}a,a:visited,a strong,a b{color:#0969DA!important}p,li,small,.muted,.venue,.summary,.notes,.method-name,.group-count,.group-intro,.lead,.result{color:#202124}figure.paper-figure{display:block;margin:32px 0;padding:0;border:0!important;border-radius:0!important;box-shadow:none!important;background:transparent!important;break-inside:avoid}figure.paper-figure img{display:block;max-width:100%;width:auto;height:auto;margin:0 auto;border:0!important;border-radius:0!important;box-shadow:none!important;background:transparent!important}.figure-caption{font-size:14px;line-height:1.8;margin:14px 0 6px}.figure-credit{font-size:12px;margin:0 0 26px}.figure-credit a{color:#0969DA}.research-resources{margin:24px 0;font-size:14px;padding:0;border:0;background:transparent}.filter,.toolbar,.no-result,blockquote,.footer,.entry,.paper-group h3{border:0!important;border-radius:0!important;box-shadow:none!important;background:transparent!important}.filter{padding:0}blockquote{padding-left:0}code{background:transparent;border:0;border-radius:0}h1,h2{padding-bottom:0}.badge b,.badge span{background:transparent!important;color:#202124!important}.badge{border-radius:0}table{border-collapse:collapse}th,td{border-color:#d1d9e0}tr:nth-child(even){background:#fff}@media(max-width:700px){main{margin:0;padding:24px 18px;max-width:100%}.paper-figure{margin:26px 0}img{max-width:100%}.toolbar{max-width:100%}input,select{max-width:100%}}
+</style></head><body><main id="top"><h1 id="editing-smoothing-and-selective-intervention">Editing, smoothing and selective intervention</h1>
+<p><a href="README.html">Catalogue</a></p>
+<h2 id="mechanisms-and-interfaces">Mechanisms and interfaces</h2>
+<p><a href="https://arxiv.org/html/2506.13130v2">ZINA</a> reviews an existing description using a human reference. <a href="https://arxiv.org/html/2602.04268v2">KVSmooth</a> continuously smooths the KV cache. <a href="https://arxiv.org/html/2611.09957v1">HALMES</a> learns a contrastive-decoding gate. <a href="https://arxiv.org/html/2611.05066v1">VIGOR</a> uses visual ablation to schedule diffusion commitments. Fix information access, backbone, decoding and budget before choosing a matching endpoint.</p>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Learning and control</th>
+<th>Measurements</th>
+<th>Costs</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ZINA</td>
+<td>Two 72B stages; image, description and reference → typed spans/edits</td>
+<td>Detection F1, span overall F1, sentence editing scores</td>
+<td>Reference acquisition, multiple stages and LoRA training</td>
+</tr>
+<tr>
+<td>KVSmooth</td>
+<td>No new training; attention and adjacent-position KV EMA</td>
+<td>CHAIR-S with object F1; OPOPE precision/accuracy</td>
+<td>Attention/cache access and layer-specific coefficients</td>
+</tr>
+<tr>
+<td>HALMES</td>
+<td>Generate segments from 5,000 images and train an MLP; CD switch</td>
+<td>AUROC/FPR, CHAIR-I/S, Cover and MMHal</td>
+<td>Features, gate fitting and activation frequency</td>
+</tr>
+<tr>
+<td>VIGOR</td>
+<td>No new training; two confidence passes and top-k commitments</td>
+<td>CHAIR at lengths 64/512; both AMBER tracks</td>
+<td>An extra ablation forward per step; about twice the decoding time</td>
+</tr>
+</tbody>
+</table>
+<h2 id="data-splits-and-metrics">Data, splits and metrics</h2>
+<table>
+<thead>
+<tr>
+<th>Resource/protocol</th>
+<th>Scale and counting units</th>
+<th>Origin, annotation, split and generalization</th>
+<th>Metrics, baselines and budget</th>
+<th>Version, official entry and access</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>VisionHall</td>
+<td>4,759 images, 6,854 descriptions, 211 annotators; 20k synthetic editing samples; 400 human test samples</td>
+<td>DCI images/references; 12 model outputs and human spans; verify image-group isolation and synthetic-seed overlap with a split manifest</td>
+<td>Reference-assisted 3-shot; separate detection, sentence editing and span scores; 4 H200 GPUs with 141 GB each for training</td>
+<td><a href="https://arxiv.org/html/2506.13130v2">ZINA v2</a>, <a href="https://yuiga.dev/zina/">author project</a>; paper lists VisionHall as CC BY-NC 4.0</td>
+</tr>
+<tr>
+<td>Four KVSmooth protocols</td>
+<td>Three 7B backbones and up to 512 output tokens</td>
+<td>Original annotations for CHAIR/OPOPE/AMBER/Object HalBench; this comparison uses the greedy main setting</td>
+<td>Pair object errors with coverage; separate offline OPOPE and interactive POPE</td>
+<td><a href="https://arxiv.org/html/2602.04268v2">v2 body</a>; original dataset licenses apply individually</td>
+</tr>
+<tr>
+<td>HALMES precursor segments</td>
+<td>Multiple noun-prefix segments from 5,000 images; separate 100-image controls</td>
+<td>COCO train2014 and CHAIR labels; discard normal segments after the first hallucination; label-stratified split needs image/response-group audit</td>
+<td>Two 8B backbones and five CD methods; random/periodic/learned gates near 70% activation</td>
+<td><a href="https://arxiv.org/html/2611.09957v1">v1 body</a>; COCO image and annotation conditions apply separately</td>
+</tr>
+<tr>
+<td>Three VIGOR benchmarks</td>
+<td>Nine POPE subsets; CHAIR on 500 COCO val2014 images at lengths 64/512; AMBER generative/discriminative tracks</td>
+<td>Fixed LLaDA-V and Lumina-DiMOO; unchanged weights/prompts, temperature 0, inherited block/k defaults</td>
+<td>Vanilla and diffusion-adapted VCD/ICT; 3 A100 GPUs; quality, coverage and inference cost</td>
+<td><a href="https://arxiv.org/html/2611.05066v1">v1 body</a>, <a href="https://github.com/THU-BPM/Vigor">author code</a>; original benchmark access conditions apply</td>
+</tr>
+</tbody>
+</table>
+<h2 id="development">Development</h2>
+<p>ZINA, first submitted in 2025-06, localizes six error-span types and preserves surrounding text through deterministic copying. KVSmooth, first submitted in 2026-02, makes state drift an object of continuous cache smoothing. HALMES, first submitted in 2026-10, models the CD switch and tests matched-frequency controls. VIGOR, first submitted in 2026-11, schedules diffusion commitments to expose visual evidence earlier. This chronology uses first submissions; conference years and read-version dates remain separate.</p>
+<h2 id="executable-comparisons">Executable comparisons</h2>
+<p>For editing, fix the reference and candidate description, then compare span recall, repair quality and unchanged-text preservation. For generation, fix images, prompts, output caps, decoding and backbone. Compare one intervention, followed by equal-frequency random gates, fixed EMA or single-scale ordering. KVSmooth’s older 7B models, HALMES’s newer 8B models and VIGOR’s diffusion backbones explain their own mechanisms; cross-architecture ranking needs a common-model experiment.</p>
+<p>Account separately for offline generation, gate/model fitting, feature extraction, extra forwards, output tokens, allocated memory and reserved memory. VIGOR’s LLaDA-V length-64 decoding takes 7338.2→14954.1 ms; Lumina-DiMOO allocated memory changes 29.56→34.93 GiB. HALMES’s 70% controls test the activation decision; end-to-end timing includes attention features and the gate.</p>
+</main></body></html>
